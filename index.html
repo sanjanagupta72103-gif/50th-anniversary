@@ -1,31 +1,386 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exchange Circulars</title>
-<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Years of Togetherness | Ved & Saroj</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#f8f0df;
+  color:#59411d;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+:root{
+ --gold:#c49a42;
+ --dark:#75501c;
+ --cream:#fffaf0;
+}
+
+#intro{
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#fff9e9,#ead5a6);
+ transition:opacity 1s,visibility 1s;
+}
+
+.envelope{
+ position:relative;width:min(340px,85vw);
+ height:220px;cursor:pointer;
+ background:#d6b66d;
+ border-radius:8px;
+ box-shadow:0 20px 50px #70501d44;
+ perspective:900px;
+}
+
+.envelope:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(135deg,#f2dfa9,#b58a37);
+ clip-path:polygon(0 0,100% 0,50% 60%);
+ z-index:3;
+ transform-origin:top;
+ transition:transform 1s;
+}
+
+.envelope.open:before{transform:rotateX(180deg);z-index:0}
+
+.envelope:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(135deg,#f5e6bc,#c59b4d);
+ clip-path:polygon(0 100%,50% 48%,100% 100%);
+ z-index:2;
+}
+
+.seal{
+ position:absolute;z-index:4;
+ top:85px;left:50%;transform:translateX(-50%);
+ width:62px;height:62px;border-radius:50%;
+ background:#a77a29;color:white;
+ display:grid;place-items:center;
+ font-family:'Great Vibes';font-size:30px;
+ box-shadow:0 4px 12px #65451455;
+}
+
+.open-text{
+ position:absolute;top:245px;width:100%;
+ text-align:center;color:#78551e;
+ letter-spacing:3px;font-size:12px;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{50%{opacity:.4}}
+
+#main{
+ display:none;height:100dvh;
+ overflow-y:auto;scroll-behavior:smooth;
+}
+
+.scene{
+ min-height:100dvh;
+ padding:55px 20px 35px;
+ display:none;align-items:center;
+ justify-content:center;text-align:center;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at top,#fffdf5,#f5e8c8 75%);
+}
+
+.scene.active{display:flex;animation:appear 1s}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.scene:before{
+ content:"✦  ❀  ✦  ❀  ✦";
+ position:absolute;top:22px;
+ color:#c39a4d;font-size:20px;
+ letter-spacing:15px;
+}
+
+.content{width:min(650px,100%);position:relative;z-index:1}
+
+.small{
+ text-transform:uppercase;letter-spacing:5px;
+ color:#a57b2e;font-size:11px;margin-bottom:20px;
+}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ color:#a57a2b;font-size:clamp(38px,8vw,65px);
+ line-height:1.3;
+}
+
+h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(34px,7vw,58px);
+ font-weight:500;color:#79531e;
+ line-height:1.15;
+}
+
+h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:34px;font-weight:500;
+ color:#896222;margin-bottom:18px;
+}
+
+p{
+ font-size:14px;line-height:2;
+ color:#725d3d;margin:15px auto;
+}
+
+.divider{
+ width:100px;height:1px;
+ background:#c9a45d;margin:25px auto;
+}
+
+.date{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(40px,9vw,66px);
+ color:#a5792b;margin:20px 0;
+}
+
+.date span{display:block;font-size:17px;letter-spacing:6px}
+
+.photo-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px;margin:25px 0;
+}
+
+.photo{
+ height:210px;border:7px solid white;
+ outline:1px solid #c9a45d;
+ background:linear-gradient(135deg,#ead7a8,#f9f1df);
+ box-shadow:0 7px 20px #72501b22;
+ overflow:hidden;
+}
+
+.photo img{width:100%;height:100%;object-fit:cover}
+
+button{
+ border:1px solid #b58a3e;
+ padding:13px 30px;border-radius:30px;
+ background:linear-gradient(120deg,#b88b39,#e3c779);
+ color:white;font-family:'Poppins';
+ letter-spacing:1px;font-size:12px;
+ cursor:pointer;margin-top:22px;
+ transition:.3s;
+}
+button:hover{transform:scale(1.06);box-shadow:0 8px 20px #9a702e44}
+
+.final{
+ background:radial-gradient(circle,#fff8e6,#e8d3a2);
+}
+
+.sparkle{
+ position:absolute;color:#c39a4d;
+ animation:float 5s infinite ease-in-out;
+ pointer-events:none;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 50%{transform:translateY(-25px) rotate(25deg)}
+}
+
+#progress{
+ position:fixed;bottom:0;left:0;height:3px;
+ background:#b88b39;width:0;z-index:20;
+ transition:width .5s;
+}
+
+@media(max-width:480px){
+ .photo{height:155px}
+ .scene{padding:55px 23px}
+ p{font-size:13px}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>Exchange Circulars</h1>
-    <div class="controls">
-      <select id="exchangeFilter">
-        <option value="">All exchanges</option>
-        <option value="NSE">NSE</option>
-        <option value="BSE">BSE</option>
-        <option value="MCX">MCX</option>
-        <option value="NCDEX">NCDEX</option>
-      </select>
-      <label class="important-toggle">
-        <input type="checkbox" id="importantOnly"> Important only
-      </label>
-      <button id="refreshBtn">Refresh now</button>
-    </div>
-  </header>
 
-  <main id="list"></main>
+<div id="intro">
+ <div>
+  <div class="envelope" id="envelope" onclick="openInvite()">
+   <div class="seal">V & S</div>
+  </div>
+  <div class="open-text">✦ TAP TO OPEN YOUR INVITATION ✦</div>
+ </div>
+</div>
 
-  <script src="/static/app.js"></script>
+<div id="main">
+
+<!-- SCENE 1 -->
+<section class="scene active">
+ <div class="content">
+  <div class="small">A beautiful journey begins</div>
+  <div class="script">Together Forever</div>
+  <div class="divider"></div>
+  <h1>50 Years of<br>Love & Togetherness</h1>
+  <p>Some love stories are written in the stars.<br>
+  Yours has been beautifully written over five decades.</p>
+  <button onclick="nextScene()">DISCOVER OUR CELEBRATION →</button>
+ </div>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene">
+ <div class="content">
+  <div class="small">Celebrating a Golden Milestone</div>
+  <div class="script">The Golden Couple</div>
+  <h1>Dr. Ved Prakash Gupta</h1>
+  <div class="script" style="font-size:40px">&</div>
+  <h1>Saroj Gupta</h1>
+  <div class="divider"></div>
+  <p>50 wonderful years of love, trust, friendship,<br>
+  beautiful memories and countless blessings.</p>
+  <button onclick="nextScene()">CONTINUE →</button>
+ </div>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene">
+ <div class="content">
+  <div class="small">Save The Date</div>
+  <div class="script">Mark Your Calendar</div>
+  <div class="divider"></div>
+  <div class="date">
+   23
+   <span>JANUARY</span>
+   2027
+  </div>
+  <h2>Saturday</h2>
+  <p>A day filled with golden memories,<br>
+  happiness and celebration awaits!</p>
+  <button onclick="nextScene()">WHAT MAKES THIS DAY SPECIAL? →</button>
+ </div>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene">
+ <div class="content">
+  <div class="script">A Lifetime of Memories</div>
+  <h2>50 Years, Countless Memories</h2>
+  <p>From the first hello to a lifetime of togetherness,<br>
+  every moment has become a beautiful memory.</p>
+
+  <div class="photo-grid">
+   <div class="photo">
+    <img src="couple-photo-1.jpg" alt="Couple memory"
+     onerror="this.style.display='none'">
+   </div>
+   <div class="photo">
+    <img src="couple-photo-2.jpg" alt="Couple memory"
+     onerror="this.style.display='none'">
+   </div>
+   <div class="photo">
+    <img src="couple-photo-3.jpg" alt="Couple memory"
+     onerror="this.style.display='none'">
+   </div>
+   <div class="photo">
+    <img src="couple-photo-4.jpg" alt="Couple memory"
+     onerror="this.style.display='none'">
+   </div>
+  </div>
+
+  <button onclick="nextScene()">ONE LAST SURPRISE →</button>
+ </div>
+</section>
+
+<!-- SCENE 5 -->
+<section class="scene final">
+ <div class="content">
+  <div class="script">And Finally...</div>
+  <div class="divider"></div>
+  <h1>The Wait Is Over!</h1>
+  <p style="font-size:17px">
+   The moment you have been waiting for<br>
+   is finally here!
+  </p>
+  <div class="script" style="font-size:38px">
+   Let's Celebrate Together!
+  </div>
+  <div class="divider"></div>
+  <h2>50th Wedding Anniversary</h2>
+  <p>
+   Dr. Ved Prakash Gupta<br>
+   & Saroj Gupta
+  </p>
+  <div class="date" style="font-size:38px">23 January 2027</div>
+  <p>
+   Your presence will make our celebration<br>
+   even more special and memorable.
+  </p>
+  <div class="script" style="font-size:36px">
+   With Love & Blessings
+  </div>
+  <button onclick="restart()">REPLAY INVITATION ↻</button>
+ </div>
+</section>
+
+</div>
+
+<div id="progress"></div>
+
+<script>
+let current=0;
+const scenes=document.querySelectorAll('.scene');
+
+function openInvite(){
+ const envelope=document.getElementById('envelope');
+ envelope.classList.add('open');
+
+ setTimeout(()=>{
+  document.getElementById('intro').style.opacity='0';
+  document.getElementById('intro').style.visibility='hidden';
+  document.getElementById('main').style.display='block';
+  showScene(0);
+ },1000);
+}
+
+function showScene(index){
+ scenes.forEach((scene,i)=>{
+  scene.classList.toggle('active',i===index);
+ });
+ current=index;
+ document.getElementById('main').scrollTop=0;
+ document.getElementById('progress').style.width=
+ ((index+1)/scenes.length*100)+'%';
+}
+
+function nextScene(){
+ if(current<scenes.length-1){
+  showScene(current+1);
+ }
+}
+
+function restart(){
+ document.getElementById('main').style.display='none';
+ document.getElementById('intro').style.visibility='visible';
+ document.getElementById('intro').style.opacity='1';
+ document.getElementById('envelope').classList.remove('open');
+ showScene(0);
+}
+
+// Floating golden sparkles
+for(let i=0;i<16;i++){
+ let s=document.createElement('div');
+ s.className='sparkle';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*5+'s';
+ s.style.fontSize=(10+Math.random()*13)+'px';
+ document.body.appendChild(s);
+}
+</script>
+
 </body>
 </html>

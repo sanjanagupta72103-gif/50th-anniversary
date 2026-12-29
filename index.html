@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange Circulars</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Exchange Circulars</h1>
+    <div class="controls">
+      <select id="exchangeFilter">
+        <option value="">All exchanges</option>
+        <option value="NSE">NSE</option>
+        <option value="BSE">BSE</option>
+        <option value="MCX">MCX</option>
+        <option value="NCDEX">NCDEX</option>
+      </select>
+      <label class="important-toggle">
+        <input type="checkbox" id="importantOnly"> Important only
+      </label>
+      <button id="refreshBtn">Refresh now</button>
+    </div>
+  </header>
+
+  <main id="list"></main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
